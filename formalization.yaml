@@ -1,0 +1,104 @@
+version: v0.4
+
+project:
+  name: "A sharp parity threshold for projected powers in distinct modular subset sums"
+  description: "Let n >= h >= 3, let s be positive and odd, and put M = 2^(n-1) + s. For n-element sets of coins modulo 2M that omit M and have distinct subset sums, with h distinct marked coins whose projections modulo M are a * 2^i (0 <= i < h) for one unit a up to independent signs, Lean 4 proofs that an odd last marked coin is the only odd coin of the set if and only if s < 2^(h-2), and that with at least two odd coins the marked coin at index j >= 2 is even whenever s < 2^(j-1). The reverse direction is witnessed by the paper's construction, which supplies two distinct odd coins, the last marked one included. The count of exactly three odd coins and the example modulo 26 are written arguments."
+  authors:
+    - Jamar Johnson
+  responsible_maintainers:
+    - Jamar Johnson
+  license: Apache-2.0
+
+classification:
+  arxiv:
+    - math.NT
+  msc2020:
+    - 11B50
+    - 11B75
+
+sources:
+  - title: "A sharp parity threshold for projected powers in distinct modular subset sums"
+    authors:
+      - Jamar Johnson
+    id: https://github.com/alchemist2014/left-to-solve-research/releases/tag/last-marked-power-v1
+    type: article
+    relationship: formalizes
+    note: "The author's preprint (December 12, 2026). Theorem 1 and its even-tail corollary are proved in its Lean 4 development as MarkedPower.threshold and MarkedPower.even_tail; this repository is the standalone Palomar packaging of that same Lean file, with the definitions and the two statements isolated in Challenge.lean."
+  - title: "The Erdős distinct subset sums problem in a modular setting"
+    authors:
+      - S. Cambie
+      - J. Gao
+      - Y. Kim
+      - H. Liu
+    id: arXiv:2308.03748
+    type: paper
+    relationship: background
+    note: "Acta Arith. 217 (2025), 295-307. Section 7 poses the classification problem at even shifts; Theorem 1.7(i),(ii) already gives a unique odd coin in every exact set omitting M at shift two (s = 1), without a marked-run hypothesis."
+  - title: "Four projected powers and an effective bound at shift ten"
+    authors:
+      - Jamar Johnson
+    id: https://doi.org/10.5281/zenodo.25127093
+    type: paper
+    relationship: background
+    note: "Archived supplement to Distinct subset sums modulo a power of two plus ten (2026); the carry and cyclic spacing arguments build on this shift-ten work."
+
+status:
+  scope: "Complete proofs of the two listed statements (Theorem 1 and its even-tail corollary); no sorry in the Solution. The formal counterexample supplies two distinct odd coins including the last one; the count of exactly three odd coins follows in the written proof. The unrestricted even-shift classification is not covered."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: "MarkedPower.threshold"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "MarkedPower.even_tail"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      models:
+        - "OpenAI Codex (GPT-6)"
+      framework: "OpenAI Codex"
+      tool_setup: "OpenAI Codex with Lean 4 and Mathlib; the Lean kernel checked the proofs."
+      notes: "The proofs and their Lean formalization were produced by OpenAI Codex (GPT-6), directed by Jamar Johnson (GitHub alchemist2014), 2026-12-12."
+  notes: "One automated system wrote the proof; the author directed the work; the Lean build and the axioms were checked by automated tools."
+
+fidelity:
+  divergences: "Statements match Theorem 1 and its corollary (slide) of the paper; the definitions project and parity are copied verbatim from the source Lean file. The Solution is the source file (Lean 4.33.1, Mathlib 0df444a) ported to Lean 4.37.1 and Mathlib v4.37.1: one proof term in odd_entry was adjusted because push_neg already simplifies not Odd to Even, and no statement changed. As in the source, the formal counterexample asserts two distinct odd coins including the last one; the count of precisely three odd coins is by inspection of the construction (written proof)."
+
+review:
+  status: "unchecked"
+  reviewers: []
+  notes: "Not yet reviewed by a separate helper or by a human. Challenge.lean and Solution.lean were compiled with Lean 4.37.1 and Mathlib v4.37.1; the kernel accepted the proofs, and the axioms were read from the Solution. No human review was performed."
+
+alignment:
+  namespace: MarkedPower
+  statements:
+    - source: "Theorem 1 (main) of the paper: an odd a_{h-1} is the sole odd coin iff s < 2^(h-2), with a counterexample for every admissible s >= 2^(h-2)"
+      lean: "MarkedPower.threshold"
+      module: "Solution"
+      status: proved
+      note: "The statement is the equivalence for every exact n-element set modulo 2M omitting M with a marked run; the reverse direction supplies a counterexample with two distinct odd coins including the last one (the paper's exact count of three follows from the construction)."
+    - source: "Corollary (slide) of the paper: in modulus 2^n + 10 with at least two odd coins, the fifth and every later marked coin are even"
+      lean: "MarkedPower.even_tail"
+      module: "Solution"
+      status: proved
+      note: "General form: the marked coin at index j >= 2 is even whenever s < 2^(j-1). The Challenge states the same proposition with a sorry."
+    - source: "Theorem 1, counterexample clause: exactly three odd coins, and the fourth marked position can be odd (modulo 26: 1, 2, 17, 21)"
+      lean: ""
+      module: ""
+      status: not-formalized
+      note: "Written arguments: the count of three odd coins by inspection of the displayed construction; the modulo 26 example is a direct check."
+
+acknowledgements: "Cambie, Gao, Kim and Liu for the modular distinct-subset-sum problem and its Section 7 question; the earlier shift-ten work for the carry and spacing arguments."
