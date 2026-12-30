@@ -1174,8 +1174,10 @@ theorem odd_pairing_iff_kernel (M : ℕ) (hM : Odd M) (s : Finset ι) (a : ι �
   · rintro ⟨i,hi,ha⟩ r _
     exact multiple_pairs_fibers M s a i hi (ha ▸ dvd_refl M) r
 
+theorem two_mul_dvd (M : ℕ) : M ∣ 2*M := dvd_mul_left M 2
+
 def project (M : ℕ) : ZMod (2*M) →+* ZMod M :=
-  ZMod.castHom (show M ∣ 2*M by exact ⟨2,by omega⟩) (ZMod M)
+  ZMod.castHom (two_mul_dvd M) (ZMod M)
 
 theorem cyclic_kernel (M : ℕ) (hM : Odd M) (A : Finset (ZMod (2*M))) (hnz : 0 ∉ A)
     (paired : ∀ r : ZMod M, Even (A.powerset.filter (fun T => project M (∑ x ∈ T, x) = r)).card) :

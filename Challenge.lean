@@ -10,14 +10,21 @@ public import Mathlib
 An exact set of `n` coins modulo `2*M` has distinct subset sums. With `M = 2^(n-1) + s`,
 `s` positive and odd, `n >= h >= 3`, and a marked run of `h` coins whose projections
 modulo `M` are `a * 2^i` up to sign, an odd last marked coin is the only odd coin of the
-set if and only if `s < 2^(h-2)`. The statements below are Theorem 1 of the paper
-(`threshold`) and its even-tail corollary (`even_tail`).
+set if and only if `s < 2^(h-2)` (`threshold`). With at least two odd coins, the marked
+coin at index `j >= 2` is even whenever `s < 2^(j-1)` (`even_tail`), which at `s = 5`
+gives the paper's corollary for modulus `2^n + 10`.
+
+Partial: the paper's Theorem 1 also asks for a counterexample with precisely three odd
+coins; the Lean counterexample used in `threshold` supplies two distinct odd coins
+including the last one, and the count of three is a written argument.
 -/
 
 namespace PairedProjection
 
+theorem two_mul_dvd (M : ℕ) : M ∣ 2*M := dvd_mul_left M 2
+
 def project (M : ℕ) : ZMod (2*M) →+* ZMod M :=
-  ZMod.castHom (show M ∣ 2*M by exact ⟨2,by omega⟩) (ZMod M)
+  ZMod.castHom (two_mul_dvd M) (ZMod M)
 
 end PairedProjection
 
